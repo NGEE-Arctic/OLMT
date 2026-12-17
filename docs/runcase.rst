@@ -317,6 +317,8 @@ BGC and Physics Options
      - Run carbon-only, CN-only, or CP-only (supplemental nutrients)
    * - ``--var_soilthickness``
      - Use variable soil thickness from surface data
+   * - ``--soil_layerstruct <name>``
+     - Predefined ELM soil layer structure, written as ``soil_layerstruct_predefined``: ``10SL_3.5m`` (10 soil/15 ground layers, model default), ``23SL_3.5m`` (23/30, equivalent to ``more_vertlayers``), ``20SL_8.5m`` (20/25), ``49SL_10m`` (49/54), or ``4SL_2m`` (4/5). Requires an E3SM that includes NGEE-Arctic/E3SM PR #48.
    * - ``--no_budgets``
      - Turn off CNP budget calculations
    * - ``--use_hydrstress``

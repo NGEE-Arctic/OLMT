@@ -37,6 +37,14 @@ parser.add_option(
     default="clm2",
     help="Model name used in restart file (clm2 or elm)",
 )
+parser.add_option(
+    "--nlevsoi",
+    dest="nlevsoi",
+    default=10,
+    type="int",
+    help="Number of soil layers to adjust in vertically resolved pools (default 10; "
+    "clamped to the number of levels in the restart/history files)",
+)
 (options, args) = parser.parse_args()
 
 # The purpose of this code is to replace the restart value with the average value of the last met cycle
@@ -200,9 +208,10 @@ else:
     for v in range(len(var_names2d)):
         hist_vals = nffun.getvar(fname_hist, var_names2d[v])
         rest_vals = nffun.getvar(fname_restart, var_names2d[v].lower())
+        nlev = min(options.nlevsoi, len(rest_vals[0]), len(hist_vals[0]))
         # Loop through all valid values in the restart file.
         for i in range(n_rest):
-            for j in range(10):
+            for j in range(nlev):
                 if (
                     float(rest_vals[i][j]) > 0.0
                     and float(hist_vals[0][j][i]) < 1.0e10
