@@ -873,6 +873,16 @@ parser.add_option(
     choices=["farouki", "balland_and_arp"],
     help="Soil thermal conductivity model: 'farouki' (Farouki 1981, default) or 'balland_and_arp' (Balland and Arp 2005)",
 )
+parser.add_option(
+    "--soil_layerstruct",
+    dest="soil_layerstruct",
+    default="",
+    type="choice",
+    choices=["", "10SL_3.5m", "23SL_3.5m", "20SL_8.5m", "49SL_10m", "4SL_2m"],
+    help="Predefined ELM soil layer structure (soil_layerstruct_predefined): "
+    "10SL_3.5m (10 soil/15 ground layers, model default), 23SL_3.5m (23/30, same as more_vertlayers), "
+    "20SL_8.5m (20/25), 49SL_10m (49/54), 4SL_2m (4/5). Requires an E3SM with NGEE-Arctic/E3SM PR #48",
+)
 
 # Changed by Ming for mesabi
 parser.add_option(
@@ -2710,6 +2720,9 @@ for i in range(1, int(options.ninst) + 1):
     # soil thermal conductivity
     if options.soil_thermal_conductivity_model != "farouki":
         output.write(f" soil_thermal_conductivity_model = '{options.soil_thermal_conductivity_model}'\n")
+    # soil layer structure
+    if options.soil_layerstruct != "":
+        output.write(f" soil_layerstruct_predefined = '{options.soil_layerstruct}'\n")
     if options.no_squareomfrac:
         output.write(" squareomfrac = .false.\n")
     # snow options

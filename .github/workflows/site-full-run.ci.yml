@@ -26,6 +26,7 @@ jobs:
               surffile: /home/e3smuser/inputdata/lnd/clm2/surfdata_map/surfdata_1x1pt_kougarok-GRID_simyr1850_c360x720_c171002.nc
               landusefile: /home/e3smuser/inputdata/lnd/clm2/surfdata_map/landuse.timeseries_1x1pt_kougarok-GRID_simyr1850-2015_c180423.nc
               srcmods_loc: ""
+              extra_flags: ""
             - simulation: era5
               site: AK-BEOG
               forcing_flags: --era5
@@ -34,6 +35,7 @@ jobs:
               surffile: /home/e3smuser/inputdata/lnd/clm2/surfdata_map/surfdata_1x1pt_beo-GRID_simyr1850_c360x720_c171002.nc
               landusefile: /home/e3smuser/inputdata/lnd/clm2/surfdata_map/landuse.timeseries_1x1pt_beo-GRID_simyr1850-2015_c180423.nc
               srcmods_loc: /home/e3smuser/OLMT/srcmods_era5cb
+              extra_flags: ""
             - simulation: era5-daymet4
               site: AK-BEOG
               forcing_flags: --era5 --daymet4
@@ -42,6 +44,16 @@ jobs:
               surffile: /home/e3smuser/inputdata/lnd/clm2/surfdata_map/surfdata_1x1pt_beo-GRID_simyr1850_c360x720_c171002.nc
               landusefile: /home/e3smuser/inputdata/lnd/clm2/surfdata_map/landuse.timeseries_1x1pt_beo-GRID_simyr1850-2015_c180423.nc
               srcmods_loc: /home/e3smuser/OLMT/srcmods_era5cb
+              extra_flags: ""
+            - simulation: gswp3-4SL
+              site: AK-SP-K64G
+              forcing_flags: --gswp3
+              metdir: /home/e3smuser/inputdata/atm/datm7/gswp3/kg
+              domainfile: /home/e3smuser/inputdata/share/domains/domain.clm/domain.lnd.1x1pt_kougarok-GRID_navy.nc
+              surffile: /home/e3smuser/inputdata/lnd/clm2/surfdata_map/surfdata_1x1pt_kougarok-GRID_simyr1850_c360x720_c171002.nc
+              landusefile: /home/e3smuser/inputdata/lnd/clm2/surfdata_map/landuse.timeseries_1x1pt_kougarok-GRID_simyr1850-2015_c180423.nc
+              srcmods_loc: ""
+              extra_flags: --soil_layerstruct 4SL_2m
       steps:
         - name: Checkout OLMT repo
           uses: actions/checkout@v7
@@ -111,6 +123,11 @@ jobs:
             # Add srcmods_loc if specified
             if [ -n "${{ matrix.srcmods_loc }}" ]; then
               DOCKER_CMD="$DOCKER_CMD --srcmods_loc ${{ matrix.srcmods_loc }}"
+            fi
+
+            # Add any per-matrix extra flags
+            if [ -n "${{ matrix.extra_flags }}" ]; then
+              DOCKER_CMD="$DOCKER_CMD ${{ matrix.extra_flags }}"
             fi
 
             # Add spinup and transient years

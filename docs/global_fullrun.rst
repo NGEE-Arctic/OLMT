@@ -169,6 +169,7 @@ Model Physics
 - ``--C14`` — enable C14 (without decay, as C13)
 - ``--centbgc`` — use CENTURY decomposition model
 - ``--vertsoilc`` — vertical soil carbon
+- ``--soil_layerstruct <name>`` — predefined ELM soil layer structure (``10SL_3.5m``, ``23SL_3.5m``, ``20SL_8.5m``, ``49SL_10m``, ``4SL_2m``)
 - ``--CH4`` — enable methane model
 - ``--cn_only`` — carbon and nitrogen only (saturated phosphorus)
 - ``--eca`` — use ECA competition

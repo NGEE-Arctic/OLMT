@@ -636,6 +636,16 @@ parser.add_option(
     choices=["farouki", "balland_and_arp"],
     help="Soil thermal conductivity model: 'farouki' (Farouki 1981, default) or 'balland_and_arp' (Balland and Arp 2005)",
 )
+parser.add_option(
+    "--soil_layerstruct",
+    dest="soil_layerstruct",
+    default="",
+    type="choice",
+    choices=["", "10SL_3.5m", "23SL_3.5m", "20SL_8.5m", "49SL_10m", "4SL_2m"],
+    help="Predefined ELM soil layer structure (soil_layerstruct_predefined): "
+    "10SL_3.5m (10 soil/15 ground layers, model default), 23SL_3.5m (23/30, same as more_vertlayers), "
+    "20SL_8.5m (20/25), 49SL_10m (49/54), 4SL_2m (4/5). Requires an E3SM with NGEE-Arctic/E3SM PR #48",
+)
 
 # model output options
 parser.add_option(
@@ -836,6 +846,20 @@ parser.add_option(
     "(useful for local development where being ahead of origin is intentional)",
 )
 (options, args) = parser.parse_args()
+
+# Number of soil layers for each predefined soil layer structure, used by adjust_restart.py
+soil_layerstruct_nlevsoi = {
+    "10SL_3.5m": 10,
+    "23SL_3.5m": 23,
+    "20SL_8.5m": 20,
+    "49SL_10m": 49,
+    "4SL_2m": 4,
+}
+adjust_restart_nlevsoi = ""
+if options.soil_layerstruct != "":
+    adjust_restart_nlevsoi = " --nlevsoi " + str(
+        soil_layerstruct_nlevsoi[options.soil_layerstruct]
+    )
 
 if options.sp and not options.noad:
     print("SP mode selected: disabling AD spinup.")
@@ -1691,6 +1715,8 @@ for row in AFdatareader:
             basecmd = basecmd + " --spruce_treatments"
         if options.soil_thermal_conductivity_model != "farouki":
             basecmd = basecmd + f" --soil_thermal_conductivity_model {options.soil_thermal_conductivity_model}"
+        if options.soil_layerstruct != "":
+            basecmd = basecmd + f" --soil_layerstruct {options.soil_layerstruct}"
         if myproject != "":
             basecmd = basecmd + " --project " + myproject
         if options.domainfile != "":
@@ -2573,6 +2599,7 @@ for row in AFdatareader:
                         + str(int(ny_ad) + 1)
                         + " --BGC --model_name "
                         + model_name
+                        + adjust_restart_nlevsoi
                         + "\n"
                     )
                 else:
@@ -2587,6 +2614,7 @@ for row in AFdatareader:
                         + str(int(ny_ad) + 1)
                         + " --model_name "
                         + model_name
+                        + adjust_restart_nlevsoi
                         + "\n"
                     )
 

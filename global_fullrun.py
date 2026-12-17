@@ -336,6 +336,16 @@ parser.add_option(
     action="store_true",
 )
 parser.add_option(
+    "--soil_layerstruct",
+    dest="soil_layerstruct",
+    default="",
+    type="choice",
+    choices=["", "10SL_3.5m", "23SL_3.5m", "20SL_8.5m", "49SL_10m", "4SL_2m"],
+    help="Predefined ELM soil layer structure (soil_layerstruct_predefined): "
+    "10SL_3.5m (10 soil/15 ground layers, model default), 23SL_3.5m (23/30, same as more_vertlayers), "
+    "20SL_8.5m (20/25), 49SL_10m (49/54), 4SL_2m (4/5). Requires an E3SM with NGEE-Arctic/E3SM PR #48",
+)
+parser.add_option(
     "--ECA", action="store_true", dest="eca", default=False, help="Use ECA compset"
 )
 parser.add_option(
@@ -1008,6 +1018,8 @@ if options.no_dynroot:
     basecmd = basecmd + " --no_dynroot"
 if options.vsoilc:
     basecmd = basecmd + " --vertsoilc"
+if options.soil_layerstruct != "":
+    basecmd = basecmd + f" --soil_layerstruct {options.soil_layerstruct}"
 if options.centbgc:
     basecmd = basecmd + " --centbgc"
 if options.cn_only:
