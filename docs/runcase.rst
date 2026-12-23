@@ -324,6 +324,25 @@ BGC and Physics Options
    * - ``--use_hydrstress``
      - Turn on hydraulic stress
 
+.. note::
+
+   **Custom soil layer structures.** ``--soil_layerstruct`` only accepts the predefined names above.
+   To specify your own layer thicknesses, put the ELM namelist variables in a file and pass it with
+   ``--namelist_file`` (its contents are copied verbatim into ``user_nl_elm``):
+
+   .. code-block:: fortran
+
+      soil_layerstruct_userdefined = 0.02, 0.04, 0.06, 0.08, 0.12, 0.16, 0.20, 0.30, 0.50, 1.00, 2.00, 4.00
+      soil_layerstruct_userdefined_nlevsoi = 10
+
+   ``soil_layerstruct_userdefined`` is the vector of layer thicknesses (m, top to bottom); its length sets
+   ``nlevgrnd``. ``soil_layerstruct_userdefined_nlevsoi`` is the number of hydrologically active soil
+   layers and must be less than the number of thicknesses (the remainder are bedrock layers). Do not
+   combine these with ``--soil_layerstruct``; ELM treats the two as mutually exclusive. Requires an
+   E3SM whose ELM defines ``soil_layerstruct_userdefined`` (check ``namelist_definition.xml``). OLMT does
+   not validate the values. When used through ``site_fullrun.py``, see the caveat in its documentation
+   about ``adjust_restart.py``.
+
 FATES Options
 --------------
 
