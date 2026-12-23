@@ -365,10 +365,8 @@ Model Configuration Options
     soil_layerstruct_userdefined = 0.02, 0.04, 0.06, 0.08, 0.12, 0.16, 0.20, 0.30, 0.50, 1.00, 2.00, 4.00
     soil_layerstruct_userdefined_nlevsoi = 10
 
-  Do not combine with ``--soil_layerstruct``. **Caveat:** ``--soil_layerstruct`` also makes ``site_fullrun.py``
-  pass the matching ``--nlevsoi`` to ``adjust_restart.py``; a namelist-file structure does not, so
-  ``adjust_restart.py`` falls back to its default of 10 layers. If ``nlevsoi`` differs from 10, vertically
-  resolved pools in the deeper (or extra) layers will not be adjusted correctly between spinup stages.
+  Do not combine with ``--soil_layerstruct``. ``adjust_restart.py`` detects the number of soil layers from the
+  history file, so no extra option is needed for the spinup-restart adjustment.
 
 ``--no_budgets``
   Turn off CNP budget calculations. Default: False.

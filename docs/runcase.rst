@@ -340,8 +340,7 @@ BGC and Physics Options
    layers and must be less than the number of thicknesses (the remainder are bedrock layers). Do not
    combine these with ``--soil_layerstruct``; ELM treats the two as mutually exclusive. Requires an
    E3SM whose ELM defines ``soil_layerstruct_userdefined`` (check ``namelist_definition.xml``). OLMT does
-   not validate the values. When used through ``site_fullrun.py``, see the caveat in its documentation
-   about ``adjust_restart.py``.
+   not validate the values.
 
 FATES Options
 --------------

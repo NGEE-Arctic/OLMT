@@ -42,7 +42,7 @@ Command-Line Arguments
 
 .. option:: --nlevsoi <n>
 
-   Number of soil layers to adjust in vertically resolved pools. Default is ``10``. The value is clamped to the number of levels present in the restart and history files. ``site_fullrun.py`` sets this automatically when ``--soil_layerstruct`` is used.
+   Number of soil layers to adjust in vertically resolved pools. By default this is detected from the ``levsoi`` dimension of the history file (so it follows ``--soil_layerstruct`` or a user-defined layer structure); if the history file has no ``levsoi`` dimension a warning is printed and ``10`` is used. An explicit value overrides detection. The value is clamped to the number of levels present in the restart and history files.
 
 Use Cases
 ---------
@@ -88,7 +88,7 @@ Replaces restart values with cycle-mean values from the corresponding ``.h1.`` h
 - Non-BGC mode: ``SOIL4C_vr``, ``SOIL4N_vr``, ``SOIL4P_vr``, ``SOIL3C_vr``, ``SOIL3N_vr``, ``SOIL3P_vr``
 - BGC mode (``--BGC``): ``SOIL3C_vr``, ``SOIL3N_vr``, ``SOIL3P_vr``, ``SOIL2C_vr``, ``SOIL2N_vr``, ``SOIL2P_vr``
 
-For 2D variables, the replacement is applied over the first ``--nlevsoi`` vertical soil layers (default 10), subject to the same positivity and bounds checks.
+For 2D variables, the replacement is applied over the first ``--nlevsoi`` vertical soil layers (auto-detected, see above), subject to the same positivity and bounds checks.
 
 Harvest adjustment (with --harvest)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
