@@ -847,20 +847,6 @@ parser.add_option(
 )
 (options, args) = parser.parse_args()
 
-# Number of soil layers for each predefined soil layer structure, used by adjust_restart.py
-soil_layerstruct_nlevsoi = {
-    "10SL_3.5m": 10,
-    "23SL_3.5m": 23,
-    "20SL_8.5m": 20,
-    "49SL_10m": 49,
-    "4SL_2m": 4,
-}
-adjust_restart_nlevsoi = ""
-if options.soil_layerstruct != "":
-    adjust_restart_nlevsoi = " --nlevsoi " + str(
-        soil_layerstruct_nlevsoi[options.soil_layerstruct]
-    )
-
 if options.sp and not options.noad:
     print("SP mode selected: disabling AD spinup.")
     options.noad = True
@@ -2599,7 +2585,6 @@ for row in AFdatareader:
                         + str(int(ny_ad) + 1)
                         + " --BGC --model_name "
                         + model_name
-                        + adjust_restart_nlevsoi
                         + "\n"
                     )
                 else:
@@ -2614,7 +2599,6 @@ for row in AFdatareader:
                         + str(int(ny_ad) + 1)
                         + " --model_name "
                         + model_name
-                        + adjust_restart_nlevsoi
                         + "\n"
                     )
 

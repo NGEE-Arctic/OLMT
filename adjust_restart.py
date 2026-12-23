@@ -40,10 +40,11 @@ parser.add_option(
 parser.add_option(
     "--nlevsoi",
     dest="nlevsoi",
-    default=10,
+    default=None,
     type="int",
-    help="Number of soil layers to adjust in vertically resolved pools (default 10; "
-    "clamped to the number of levels in the restart/history files)",
+    help="Number of soil layers to adjust in vertically resolved pools (default: "
+    "the 'levsoi' dimension of the history file, else 10; clamped to the number "
+    "of levels in the restart/history files)",
 )
 (options, args) = parser.parse_args()
 
@@ -87,6 +88,21 @@ fname_hist = (
     + str(10000 + year)[1:]
     + "-01-01-00000.nc"
 )
+
+# Number of soil layers to adjust: explicit option, else the 'levsoi' dimension
+# written by ELM to the history file, else the historical default of 10.
+if options.nlevsoi is None:
+    from netCDF4 import Dataset
+
+    with Dataset(fname_hist, "r") as hist_file:
+        if "levsoi" in hist_file.dimensions:
+            options.nlevsoi = len(hist_file.dimensions["levsoi"])
+        else:
+            options.nlevsoi = 10
+            print(
+                "Warning: no 'levsoi' dimension in " + fname_hist + "; using nlevsoi=10"
+            )
+print("adjust_restart: adjusting " + str(options.nlevsoi) + " soil layers")
 
 # save original restart file
 if os.path.isfile(fname_restart + ".orig"):
